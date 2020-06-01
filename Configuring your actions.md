@@ -49,10 +49,10 @@ the rule. The action of transformation can come in many forms: it can add, renam
 the document.
 
 Do you want to find out more about the configuration details of our built-in rules we ship with the latest versions?
-Look no further than [this page](./Built-in%20rules.md). 
+Look no further than [this page](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-rules). 
 
 In case you can't seem to find the rule you need, you can try adding your own by taking a look at
-[this page](./Implementing%20your%20own%20rules.md).
+[this page](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-rules).
 
 ### How do Functions/Suppliers/Predicates come into the picture?
 
@@ -66,7 +66,7 @@ transformation to the existing value (in extreme cases without even taking a loo
 example implementation is a versatile, regular expression matching a replacing function.
 
 In case you want to find out how to configure the existing implementations we offer? Check them out
-[here](./Built-in%20functions.md).
+[here](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-functions).
 
 Not seeing what you need? Add new implementations to the growing number of registered Functions/Suppliers/Predicates by
-heading to our dedicated page [here](./Implementing%20custom%20functions.md).
+heading to our dedicated page [here](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-custom-functions).

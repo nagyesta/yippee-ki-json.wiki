@@ -6,13 +6,13 @@
 
 Please check out our quick-start section below:
 
-- [Configuration basics](./Configuring%20your%20actions.md)
+- [Configuration basics](https://github.com/nagyesta/yippee-ki-json/wiki/Configuring-your-actions)
 - Rules
-    - [Built-in](./Built-in%20rules.md)
-    - [Bring your own](./Implementing%20your%20own%20rules.md)
+    - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-rules)
+    - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-rules)
 - Functions/Suppliers/Predicates
-    - [Built-in](Built-in%20functions.md)
-    - [Bring your own](./Implementing%20custom%20functions.md)
+    - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-functions)
+    - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-custom-functions)
     
 ### Having trouble?
 
