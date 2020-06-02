@@ -1,0 +1,1 @@
+[![GitHub issues by-label](https://img.shields.io/github/issues/nagyesta/yippee-ki-json/question?color=yellow&label=Questions&logo=github&style=for-the-badge)](https://github.com/nagyesta/yippee-ki-json/issues?q=is%3Aissue+label%3Aquestion+is%3Aopen)
