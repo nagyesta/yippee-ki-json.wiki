@@ -10,9 +10,15 @@ Please check out our quick-start section below:
 - Rules
     - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-rules)
     - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-rules)
-- Functions/Suppliers/Predicates
+- Functions
     - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-functions)
-    - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-custom-functions)
+    - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-functions)
+- Suppliers
+    - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-suppliers)
+    - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-suppliers)
+- Predicates
+    - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-predicates)
+    - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-predicates)
     
 ### Having trouble?
 

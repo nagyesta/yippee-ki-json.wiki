@@ -12,11 +12,11 @@ The mandatory configuration parameters are:
 | `name`    | `rule-name`   | The name used when the rule is registered.                                   |
 | `path`    | `$.json.path` | The path used to find out which parts of the JSON are in scope for the rule. |
 
-The optional parameters are defined under the `pararm` object.
+The optional parameters are defined under the `param` object.
 
-Each rule has a **version** when it was added to the app, a **class** implementing them, a **name** they are registered with,
-a **parameter** list defining how they can be configured, a **description** stating what they are supposed to do and we will
-show an **example configuration** as well.
+Each rule has a **version** when it was added to the app, a **class** implementing them, a **name** they are registered
+with, a **parameter** list defining how they can be configured, a **description** stating what they are supposed to do,
+and we will show an **example configuration** as well.
 
 ## Rule implementations
 

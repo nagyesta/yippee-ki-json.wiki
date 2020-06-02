@@ -65,8 +65,12 @@ The second parameter we use for the aforementioned rule is a string replace Func
 transformation to the existing value (in extreme cases without even taking a look at the old value). The built-in
 example implementation is a versatile, regular expression matching a replacing function.
 
-In case you want to find out how to configure the existing implementations we offer? Check them out
-[here](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-functions).
+In case you want to find out how to configure the existing implementations we offer? Check them out using the following
+links pointing to more information about [functions](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-functions),
+[suppliers](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-suppliers) and
+[predicates](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-predicates).
 
 Not seeing what you need? Add new implementations to the growing number of registered Functions/Suppliers/Predicates by
-heading to our dedicated page [here](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-custom-functions).
+heading to our pages dedicated to [functions](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-functions),
+[suppliers](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-suppliers) and
+[predicates](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-predicates).
