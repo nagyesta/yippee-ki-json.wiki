@@ -506,7 +506,7 @@ into this:
 
 | Name             | Type                       | Description                                                                          |
 | ---------------- | -------------------------- | ------------------------------------------------------------------------------------ |
-| `predicate`      | `Predicate<String>`        | Adds an opportunity to filter by value before we apply the replace `stringFunction`. |
+| `predicate`      | `Predicate<Object>`        | Adds an opportunity to filter by value before we apply the replace `stringFunction`. |
 | `stringFunction` | `Function<String, String>` | Defines how the existing value needs to change during the operation.                 |
 
 **Description**
