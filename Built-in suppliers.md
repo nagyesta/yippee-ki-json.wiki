@@ -10,13 +10,48 @@ Each supplier has a **version** when it was added to the app, a **class** implem
 registered with, an **output type**, a **parameter** list defining how they can be configured, a **description** stating
 what they are supposed to do, and we will show an **example configuration** as well.
 
-## Supplier implementations
+### Static JSON supplier
+
+**Name:** `staticJson`
+
+**Class:** [StaticJsonSupplier](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/StaticJsonSupplier.java)
+
+**Since version:** 1.1.0
+
+**Output type:** Object
+
+**Parameters**
+
+| Name        | Type     | Description                                                                 |
+| ----------- | -------- | --------------------------------------------------------------------------- |
+| `value`     | `String` | The static JSON value we want to supply every time our supplier is called.  |
+
+**Description**
+
+This supplier allows us to supply more complex objects using a JSON representation for configuration.  
+
+**Example configuration**
+
+```yaml
+name: "add"
+path: "$.accounts[*]"
+params:
+  key: # this is the node defining the first supplier
+    name: "staticString"
+    value: "address"
+  value: # this is the node defining the second supplier
+    name: "staticJson"
+    value: '{"home":"123 Main street, SomeCity"}'
+```
+
+This example will return "address" whenever the first supplier is called and an Object containing the "home" key (and the 
+address assigned to it) when the second.
 
 ### Static String supplier
 
 **Name:** `staticString`
 
-**Class:** [StaticStringSupplier](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/StaticStringSupplier.java)
+**Class:** [StaticStringSupplier](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/StaticStringSupplier.java)
 
 **Since version:** 1.0.0
 
