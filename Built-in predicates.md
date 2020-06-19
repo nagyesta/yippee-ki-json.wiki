@@ -25,7 +25,7 @@ what they are supposed to do, and we will show an **example configuration** as w
 
 | Name   | Type                            | Description                                                                           |
 | ------ | ------------------------------- | ------------------------------------------------------------------------------------- |
-| `from` | `Collection<Predicate<Opject>>` | The collection of Predicates we need to evaluate one by one to find the return value. |
+| `from` | `Collection<Predicate<Object>>` | The collection of Predicates we need to evaluate one by one to find the return value. |
 
 **Description**
 
@@ -62,7 +62,7 @@ This example will match Strings that are not null and have lower case alpha char
 
 | Name   | Type                            | Description                                                                           |
 | ------ | ------------------------------- | ------------------------------------------------------------------------------------- |
-| `from` | `Collection<Predicate<Opject>>` | The collection of Predicates we need to evaluate one by one to find the return value. |
+| `from` | `Collection<Predicate<Object>>` | The collection of Predicates we need to evaluate one by one to find the return value. |
 
 **Description**
 
@@ -168,7 +168,7 @@ This example will match any values which have a key named "billing".
 | Name        | Type                | Description                                                                         |
 | ----------- | ------------------- | ----------------------------------------------------------------------------------- |
 | `childPath` | `String`            | The desired navigation we want to perform relative to the Map/Object we operate on. |
-| `predicate` | `Predicate<Opject>` | The Predicate we need to evaluate after the navigation is done.                     |
+| `predicate` | `Predicate<Object>` | The Predicate we need to evaluate after the navigation is done.                     |
 
 **Description**
 
@@ -236,7 +236,7 @@ This example will match only Null values.
 
 | Name   | Type                            | Description                                                                           |
 | ------ | ------------------------------- | ------------------------------------------------------------------------------------- |
-| `from` | `Collection<Predicate<Opject>>` | The collection of Predicates we need to evaluate one by one to find the return value. |
+| `from` | `Collection<Predicate<Object>>` | The collection of Predicates we need to evaluate one by one to find the return value. |
 
 **Description**
 
