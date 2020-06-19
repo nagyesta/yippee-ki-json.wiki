@@ -24,7 +24,7 @@ and we will show an **example configuration** as well.
 
 **Name:** `add`
 
-**Class:** [JsonAddRule](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonAddRule.java)
+**Class:** [JsonAddRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonAddRule.java)
 
 **Since version:** 1.0.0
 
@@ -95,7 +95,7 @@ into this:
 
 **Name:** `copy`
 
-**Class:** [JsonCopyRule](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonCopyRule.java)
+**Class:** [JsonCopyRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonCopyRule.java)
 
 **Since version:** 1.0.0
 
@@ -155,7 +155,7 @@ into this:
 
 **Name:** `delete`
 
-**Class:** [JsonDeleteRule](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonDeleteRule.java)
+**Class:** [JsonDeleteRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonDeleteRule.java)
 
 **Since version:** 1.0.0
 
@@ -201,7 +201,7 @@ into this:
 
 **Name:** `rename`
 
-**Class:** [JsonRenameRule](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonRenameRule.java)
+**Class:** [JsonRenameRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonRenameRule.java)
 
 **Since version:** 1.0.0
 
@@ -268,7 +268,7 @@ into this:
 
 **Name:** `replace`
 
-**Class:** [JsonReplaceRule](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonReplaceRule.java)
+**Class:** [JsonReplaceRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonReplaceRule.java)
 
 **Since version:** 1.0.0
 

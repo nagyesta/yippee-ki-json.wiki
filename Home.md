@@ -1,4 +1,4 @@
-![Yippee-Ki-JSON](https://raw.githubusercontent.com/nagyesta/yippee-ki-json/master/.github/assets/yippee-ki-json_small_logo.png)
+![Yippee-Ki-JSON](https://raw.githubusercontent.com/nagyesta/yippee-ki-json/main/.github/assets/yippee-ki-json_small_logo.png)
 
 ## Welcome to the Yippee-Ki-JSON wiki!
 

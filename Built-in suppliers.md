@@ -16,7 +16,7 @@ what they are supposed to do, and we will show an **example configuration** as w
 
 **Name:** `staticString`
 
-**Class:** [StaticStringSupplier](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/function/StaticStringSupplier.java)
+**Class:** [StaticStringSupplier](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/StaticStringSupplier.java)
 
 **Since version:** 1.0.0
 

@@ -17,7 +17,7 @@ supposed to do, and we will show an **example configuration** as well.
 
 **Name:** `regex`
 
-**Class:** [RegexReplaceFunction](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/function/RegexReplaceFunction.java)
+**Class:** [RegexReplaceFunction](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/RegexReplaceFunction.java)
 
 **Since version:** 1.0.0
 

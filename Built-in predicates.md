@@ -15,7 +15,7 @@ what they are supposed to do, and we will show an **example configuration** as w
 
 **Name:** `anyString`
 
-**Class:** [AnyStringPredicate](https://github.com/nagyesta/yippee-ki-json/blob/master/src/main/java/com/github/nagyesta/yippeekijson/core/function/AnyStringPredicate.java)
+**Class:** [AnyStringPredicate](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/AnyStringPredicate.java)
 
 **Since version:** 1.0.0
 
