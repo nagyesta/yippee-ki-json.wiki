@@ -91,6 +91,78 @@ into this:
 }
 ```
 
+### Calculate
+
+**Name:** `calculate`
+
+**Class:** [JsonCalculateRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonCalculateRule.java)
+
+**Since version:** 1.1.0
+
+**Parameters**
+
+| Name             | Type                               | Description                                                                   |
+| ---------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
+| `predicate`      | `Predicate<Object>`                | Determines whether the calculation should be performed for the matching node. |
+| `numberFunction` | `Function<BigDecimal, BigDecimal>` | Defines the type of calculation we want to do on the matching value.          |
+
+**Description**
+
+This rule performs some kind of calculation on the JSON Node value matching the JSON Path of the rule. The optional Predicate
+we can define allows conditional calculation while the Function that does the transformation defines what we will do.
+
+**Example configuration**
+
+```yaml
+name: "calculate"
+path: "$.accounts[*].totalComments"
+params:
+  predicate:
+    name: "notNull"
+  numberFunction:
+    name: "add"
+    operand: 1
+    scale: 0
+```
+
+Applying this would turn this:
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "totalComments": 0
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "totalComments": 10
+    }
+  ]
+}
+```
+
+into this:
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "totalComments": 1
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "totalComments": 11
+    }
+  ]
+}
+```
+
 ### Copy
 
 **Name:** `copy`
@@ -146,6 +218,91 @@ into this:
       "id": 1,
       "name": "John Doe",
       "firstName": "John Doe"
+    }
+  ]
+}
+```
+
+### Delete from
+
+**Name:** `deleteFrom`
+
+**Class:** [JsonDeleteFromMapRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonDeleteFromMapRule.java)
+
+**Since version:** 1.1.0
+
+**Parameters**
+
+| Name          | Type                | Description                                                                                                            |
+| ------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `predicate`   | `Predicate<Object>` | Determines whether any deletion should be performed for the matching node.                                             |
+| `keepKey`     | `Predicate<Object>` | The predicate that will be used to test whether a key should be kept, keeping only the matching keys.                  |
+| `deleteKey`   | `Predicate<Object>` | The predicate that will be used to test whether a key should be deleted, deleting all the matching keys.               |
+| `keepValue`   | `Predicate<Object>` | The predicate that will be used to test whether a key should be kept, keeping only the matching keys.                  |
+| `deleteValue` | `Predicate<Object>` | The predicate that will be used to test whether an entry should be deleted, deleting all of them with matching values. |
+
+**Description**
+
+This rule performs a Map operation on the JSON Node matching the JSON Path of the rule, therefore the path must match Objects/Maps
+to make it work. All parameters are optional, but it is required to fill at least one of them in order to have meaningful rule
+configuration.
+
+**Example configuration**
+
+```yaml
+name: "deleteFrom"
+path: "$.accounts[*]"
+params:
+  predicate:
+    name: "containsKey"
+    key: "address"
+  keepKey:
+    name: "regex"
+    pattern: ^[a-z]+$
+  deleteKey:
+    name: "regex"
+    pattern: ^password$
+```
+
+Applying this would turn this:
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "totalComments": 0,
+      "address": {
+        "home": "123 Main street, SomeCity"
+      },
+      "password": "21fe12e12ef7f8a123db123"     
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "totalComments": 10
+    }
+  ]
+}
+```
+
+into this:
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "address": {
+        "home": "123 Main street, SomeCity"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "totalComments": 10
     }
   ]
 }
@@ -259,6 +416,79 @@ into this:
     {
       "id": 2,
       "fullName": "Jane Doe"
+    }
+  ]
+}
+```
+
+### Replace map
+
+**Name:** `replaceMap`
+
+**Class:** [JsonReplaceMapRule](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/impl/JsonReplaceMapRule.java)
+
+**Since version:** 1.1.0
+
+**Parameters**
+
+| Name          | Type                                                 | Description                                                                      |
+| ------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `predicate`   | `Predicate<Object>`                                  | Determines whether any transformation should be performed for the matching node. |
+| `mapFunction` | `Function<Map<String, Object>, Map<String, Object>>` | The function that defines what kind of transformation we want to do on the map.  |
+
+**Description**
+
+This rule performs a Map operation on the JSON Node matching the JSON Path of the rule, therefore the path must match Objects/Maps
+to make it work. The optional Predicate can be used to condition the transformation on a test, while the Function is responsible
+for the heavy-lifting by defining the transformation.
+
+**Example configuration**
+
+```yaml
+name: "replaceMap"
+path: "$.accounts[*]"
+params:
+  predicate:
+    name: "containsKey"
+    key: "billingAddress"
+  mapFunction:
+    name: "cloneKey"
+    from: "billingAddress"
+    to: "shippingAddress"
+```
+
+Applying this would turn this:
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "billingAddress": "123 Main street, SomeCity"     
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+```
+
+into this:
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "billingAddress": "123 Main street, SomeCity",
+      "shippingAddress": "123 Main street, SomeCity"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
     }
   ]
 }
