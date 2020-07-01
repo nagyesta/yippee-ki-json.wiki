@@ -7,6 +7,7 @@
 Please check out our quick-start section below:
 
 - [Configuration basics](https://github.com/nagyesta/yippee-ki-json/wiki/Configuring-your-actions)
+- [Injectable parameter types](https://github.com/nagyesta/yippee-ki-json/wiki/Injectable-parameter-types)
 - Rules
     - [Built-in](https://github.com/nagyesta/yippee-ki-json/wiki/Built-in-rules)
     - [Bring your own](https://github.com/nagyesta/yippee-ki-json/wiki/Implementing-your-own-rules)

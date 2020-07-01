@@ -13,7 +13,7 @@ As of version `v1.2.x` the following input parameter types were available for in
 the new annotation types introduced by this release. These new annotations provide better nullability support, more compact
 and more descriptive way of marking parameter types, and flexible, automatic name resolution. 
 
-#### [@valueParam](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/annotation/ValueParam.java)
+#### [@ValueParam](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/annotation/ValueParam.java)
 
 1. [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html)
 2. [Collection](https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html) < [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) >
