@@ -37,7 +37,7 @@ Complete removal of this annotation can be expected in the `v1.3.x` release.
  
 ### Non-annotated parameters injecting Spring beans
 
-As one of the new features introduced in `v1.2.x` we can now mark classes later used as Spring beans a
+As one of the new features introduced in `v1.2.x` we can now mark classes later used as Spring beans as
 [@Injectable](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/annotation/Injectable.java)
 This annotation needs to be placed on the class of which the bean will be an instance of (not the interface, but the class
 implementing it instead). The annotation itself defines which type we should look for when a parameter is evaluated before
