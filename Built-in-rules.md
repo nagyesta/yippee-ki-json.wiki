@@ -682,7 +682,7 @@ Produces this output
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | `schema`                   | [`Supplier`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/function/Supplier.html) < `JsonSchema` >                                                                 | The supplier providing the schema we will use for validation.      |
 | `onFailure.transformation` | [`TransformationControlStrategy`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/strategy/TransformationControlStrategy.java) | Defines how the transformation should handle a validation failure. |
-| `onFailure.violation`      | [`ViolationStrategy`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/strategy/ViolationStrategy.java)                         | Defines how the rule should document6report the violations.        |
+| `onFailure.violation`      | [`ViolationStrategy`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/rule/strategy/ViolationStrategy.java)                         | Defines how the rule should document/report the violations.        |
 
 **Description**
 
