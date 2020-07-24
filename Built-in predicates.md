@@ -726,7 +726,7 @@ In this example all of the keys were kept because none of them were null.
 
 **Since version:** 1.1.0
 
-**Input type:** [`Object`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html)
+**Input type:** [`String`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html)
 
 **Parameters**
 

@@ -269,7 +269,8 @@ On this input
 
 ```json
 {
-  "uri": "example.json"
+  "uri": "example.json",
+  "method": "GET"
 }
 ```
 
@@ -278,6 +279,7 @@ Produces this output
 ```json
 {
   "uri": "example.json",
+  "method": "GET",
   "example": {
     "accounts": [
       {
