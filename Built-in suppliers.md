@@ -686,3 +686,428 @@ Produces this output
 
 This example will return "address" whenever the first supplier is called.
 
+
+
+### Static BigInteger supplier
+
+**Name:** `staticInteger`
+
+**Class:** [`StaticIntegerSupplier`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/StaticIntegerSupplier.java)
+
+**Since version:** 1.4.0
+
+**Output type:** [`BigInteger`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigInteger.html)
+
+**Parameters**
+
+| Name    | Type                                                                                                   | Description                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `value` | [`BigInteger`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigInteger.html) | The static value that must be returned each time the supplier is called. |
+
+**Description**
+
+This supplier is essentially a fancy way of using a BigInteger literal.
+The literal value entered in the config will be converted from String.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "add"
+        path: "$.accounts[*]"
+        params:
+          key: # this is the node defining the first supplier
+            name: "staticString"
+            value: "roleId"
+          value: # this is the node defining the second supplier
+            name: "staticInteger"
+            value: 20
+
+```
+
+On this input
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "roleId": 20
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "roleId": 20
+    }
+  ]
+}
+
+```
+
+This example will return 20 whenever the second supplier is called.
+
+
+
+### Static BigDecimal supplier
+
+**Name:** `staticDecimal`
+
+**Class:** [`StaticDecimalSupplier`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/StaticDecimalSupplier.java)
+
+**Since version:** 1.4.0
+
+**Output type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Parameters**
+
+| Name    | Type                                                                                                   | Description                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `value` | [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html) | The static value that must be returned each time the supplier is called. |
+
+**Description**
+
+This supplier is essentially a fancy way of using a BigDecimal literal.
+The literal value entered in the config will be converted from String.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "add"
+        path: "$.accounts[0]"
+        params:
+          key: # this is the node defining the first supplier
+            name: "staticString"
+            value: "rating"
+          value: # this is the node defining the second supplier
+            name: "staticDecimal"
+            value: 4.5
+
+```
+
+On this input
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "rating": 4.5
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+
+```
+
+This example will return 4.5 when the second supplier is called.
+
+
+
+### Static Boolean supplier
+
+**Name:** `staticBoolean`
+
+**Class:** [`StaticBooleanSupplier`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/StaticBooleanSupplier.java)
+
+**Since version:** 1.4.0
+
+**Output type:** [`Boolean`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html)
+
+**Parameters**
+
+| Name    | Type                                                                                             | Description                                                              |
+| ------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `value` | [`Boolean`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html) | The static value that must be returned each time the supplier is called. |
+
+**Description**
+
+This supplier is essentially a fancy way of using a Boolean literal.
+The literal value entered in the config will be converted from String.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "add"
+        path: "$.accounts[1]"
+        params:
+          key: # this is the node defining the first supplier
+            name: "staticString"
+            value: "signInAllowed"
+          value: # this is the node defining the second supplier
+            name: "staticBoolean"
+            value: false
+
+```
+
+On this input
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "signInAllowed": false
+    }
+  ]
+}
+
+```
+
+This example will return false when the second supplier is called.
+
+
+
+### Epoch Millis Relative Date supplier
+
+**Name:** `epochMillisRelativeDate`
+
+**Class:** [`EpocMillisRelativeDateSupplier`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/EpocMillisRelativeDateSupplier.java)
+
+**Since version:** 1.4.0
+
+**Output type:** [`BigInteger`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigInteger.html)
+
+**Parameters**
+
+| Name         | Type                                                                                                            | Description                                                                                                                        |
+| ------------ | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `amount`     | [`Integer`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html)                | The amount of time units we need to add to the current date time.                                                                  |
+| `unit`       | [`ChronoUnit`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/temporal/ChronoUnit.html) | The time unit we want to use to interpret the amount.                                                                              |
+| `relativeTo` | [`BigInteger`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigInteger.html)          |  ![optoinal](https://img.shields.io/badge/optional-blue) The value we want to be relative to (in case it is not the current time). |
+
+**Description**
+
+This supplier returns a datetime value in the epoch millis format as
+integer. The value will be calculated relative from a predefined time
+(or the current time if not defined) using the configuration values
+provided.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "add"
+        path: "$.accounts[0]"
+        params:
+          key: # this is the node defining the first supplier
+            name: "staticString"
+            value: "registeredSince"
+          value: # this is the node defining the second supplier
+            name: "epochMillisRelativeDate"
+            amount: 1
+            unit: "HOURS"
+            relativeTo: 0
+
+```
+
+On this input
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "registeredSince": 3600000
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+
+```
+
+This example will return 3 600 000 when the second supplier is called.
+
+
+
+### Relative String Date supplier
+
+**Name:** `relativeStringDate`
+
+**Class:** [`RelativeStringDateSupplier`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/supplier/RelativeStringDateSupplier.java)
+
+**Since version:** 1.4.0
+
+**Output type:** [`String`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html)
+
+**Parameters**
+
+| Name         | Type                                                                                                            | Description                                                                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `formatter`  | [`String`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html)                  | The format String we need to use for date time parsing. [See](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/format/DateTimeFormatter.html) |
+| `amount`     | [`Integer`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html)                | The amount of time units we need to add to the current date time.                                                                                                   |
+| `unit`       | [`ChronoUnit`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/temporal/ChronoUnit.html) | The time unit we want to use to interpret the amount.                                                                                                               |
+| `relativeTo` | [`String`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html)                  |  ![optoinal](https://img.shields.io/badge/optional-blue) The value we want to be relative to (in case it is not the current time).                                  |
+
+**Description**
+
+This supplier returns a datetime value in the String formatted way
+using the format provided. The value will be calculated relative from
+a predefined time (or the current time if not defined) using the
+configuration values provided.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "add"
+        path: "$.accounts[0]"
+        params:
+          key: # this is the node defining the first supplier
+            name: "staticString"
+            value: "updatedOn"
+          value: # this is the node defining the second supplier
+            name: "relativeStringDate"
+            formatter: "yyyy-MM-dd"
+            amount: 1
+            unit: "DAYS"
+            relativeTo: "2020-01-01"
+
+```
+
+On this input
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "updatedOn": "2020-01-02"
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe"
+    }
+  ]
+}
+
+```
+
+This example will return '2020-01-02' when the second supplier is called.
+

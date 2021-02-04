@@ -275,6 +275,92 @@ In this example we have increased the number of views using this function.
 
 
 
+### Absolute value function
+
+**Name:** `absoluteValue`
+
+**Class:** [`AbsoluteValueFunction`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/AbsoluteValueFunction.java)
+
+**Since version:** 1.4.0
+
+**Input type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Output type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Parameters**
+
+| Name    | Type                                                                                             | Description                                                      |
+| ------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `scale` | [`Integer`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html) | The number of digits we want to keep right of the decimal point. |
+
+**Description**
+
+This function replaces the input value with it's absolute value, then adjusts the "scale" as defined.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "calculate"
+        path: "$.pointPairs[*].distance"
+        params:
+          predicate: # this is the node defining the predicate
+            name: "notNull"
+          numberFunction: # this is the node defining the numerical calculation
+            name: "absoluteValue"
+            scale: 1
+
+```
+
+On this input
+
+```json
+{
+  "pointPairs": [
+    {
+      "distance": -6.5,
+      "point_1": 10,
+      "point_2": 3.5
+    },
+    {
+      "distance": 5.90,
+      "point_1": "10.00",
+      "point_2": "15.91"
+    }
+  ]
+}
+
+```
+
+Produces this output
+
+```json
+{
+  "pointPairs": [
+    {
+      "distance": 6.5,
+      "point_1": 10,
+      "point_2": 3.5
+    },
+    {
+      "distance": 5.9,
+      "point_1": "10.00",
+      "point_2": "15.91"
+    }
+  ]
+}
+
+```
+
+In this example we have replaced the distance values with their absolute values.
+
+
+
 ### Decimal divide function
 
 **Name:** `divide`
@@ -361,6 +447,97 @@ Produces this output
 ```
 
 In this example we have divided the number of likes by 5.
+
+
+
+### Decimal dividend function
+
+**Name:** `dividend`
+
+**Class:** [`DecimalDividendFunction`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/DecimalDividendFunction.java)
+
+**Since version:** 1.4.0
+
+**Input type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Output type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Parameters**
+
+| Name      | Type                                                                                                   | Description                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `operand` | [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html) | First operand of the calculation.                                |
+| `scale`   | [`Integer`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html)       | The number of digits we want to keep right of the decimal point. |
+
+**Description**
+
+This function divides the value provided as "operand" with the input value, then adjusts the "scale" as defined.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "calculate"
+        path: "$.posts[0].likes"
+        params:
+          predicate: # this is the node defining the predicate
+            name: "notNull"
+          numberFunction: # this is the node defining the numerical calculation
+            name: "dividend"
+            operand: 600
+            scale: 2
+
+```
+
+On this input
+
+```json
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Post title 1",
+      "likes": 30,
+      "views": 20
+    },
+    {
+      "id": 2,
+      "title": "Post title 2",
+      "likes": 0,
+      "views": 5
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Post title 1",
+      "likes": 20.00,
+      "views": 20
+    },
+    {
+      "id": 2,
+      "title": "Post title 2",
+      "likes": 0,
+      "views": 5
+    }
+  ]
+}
+
+```
+
+In this example we have divided 600 by the number of likes.
 
 
 
@@ -541,6 +718,184 @@ Produces this output
 ```
 
 In this example we have decreased the number of likes by 3 using this function.
+
+
+
+### Decimal subtract from function
+
+**Name:** `subtractFrom`
+
+**Class:** [`DecimalSubtractFromFunction`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/DecimalSubtractFromFunction.java)
+
+**Since version:** 1.4.0
+
+**Input type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Output type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Parameters**
+
+| Name      | Type                                                                                                   | Description                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `operand` | [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html) | First operand of the calculation.                                |
+| `scale`   | [`Integer`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html)       | The number of digits we want to keep right of the decimal point. |
+
+**Description**
+
+This function subtracts input value from the value provided as "operand" then adjusts the "scale" as defined.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "calculate"
+        path: "$.posts[*].likes"
+        params:
+          predicate: # this is the node defining the predicate
+            name: "SpEL"
+            expression: "(#root instanceof T(java.math.BigDecimal)) && #root.longValue() > 0"
+          numberFunction: # this is the node defining the numerical calculation
+            name: "subtractFrom"
+            operand: 100
+            scale: 0
+
+```
+
+On this input
+
+```json
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Post title 1",
+      "likes": 30,
+      "views": 20
+    },
+    {
+      "id": 2,
+      "title": "Post title 2",
+      "likes": 0,
+      "views": 5
+    }
+  ]
+}
+```
+
+Produces this output
+
+```json
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Post title 1",
+      "likes": 70,
+      "views": 20
+    },
+    {
+      "id": 2,
+      "title": "Post title 2",
+      "likes": 0,
+      "views": 5
+    }
+  ]
+}
+
+```
+
+In this example we subtracted the previous value from 100 using this function.
+
+
+
+### Round decimal function
+
+**Name:** `roundDecimal`
+
+**Class:** [`RoundDecimalFunction`](https://github.com/nagyesta/yippee-ki-json/blob/main/src/main/java/com/github/nagyesta/yippeekijson/core/function/RoundDecimalFunction.java)
+
+**Since version:** 1.4.0
+
+**Input type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Output type:** [`BigDecimal`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html)
+
+**Parameters**
+
+| Name    | Type                                                                                             | Description                                                      |
+| ------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `scale` | [`Integer`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html) | The number of digits we want to keep right of the decimal point. |
+
+**Description**
+
+This function parses the input value, then adjusts the "scale" as defined.
+
+
+**Example configuration**
+
+Applying this configuration
+
+```yaml
+actions:
+  - name: "demo"
+    rules:
+      - name: "calculate"
+        path: "$.pointPairs[*].*"
+        params:
+          predicate: # this is the node defining the predicate
+            name: "notNull"
+          numberFunction: # this is the node defining the numerical calculation
+            name: "roundDecimal"
+            scale: 0
+
+```
+
+On this input
+
+```json
+{
+  "pointPairs": [
+    {
+      "distance": -6.5,
+      "point_1": 10,
+      "point_2": 3.5
+    },
+    {
+      "distance": 5.90,
+      "point_1": "10.00",
+      "point_2": "15.91"
+    }
+  ]
+}
+
+```
+
+Produces this output
+
+```json
+{
+  "pointPairs": [
+    {
+      "distance": -7,
+      "point_1": 10,
+      "point_2": 4
+    },
+    {
+      "distance": 6,
+      "point_1": 10,
+      "point_2": 16
+    }
+  ]
+}
+
+```
+
+In this example we have replaced all numbers with their rounded values.
 
 
 
